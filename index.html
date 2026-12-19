@@ -3,34 +3,166 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>proga_cmd_ui</title>
+  <meta name="theme-color" content="#080d18">
+  <title>proga_cmd_ui — скачать</title>
+
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --panel: #101a2a;
+      --text: #edf4ff;
+      --muted: #9aacc5;
+      --blue: #4b8cff;
+      --green: #55e6a5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      max-width: 700px;
-      margin: 80px auto;
-      padding: 0 20px;
-      font: 18px Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #17345b 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(100%, 900px);
       text-align: center;
     }
 
-    .button {
+    .terminal-label {
+      margin-bottom: 18px;
+      color: var(--green);
+      font: 14px/1.5 Consolas, "Courier New", monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .art-frame {
+      overflow-x: auto;
+      margin: 0 auto 34px;
+      padding: 20px 12px;
+      border: 1px solid #263957;
+      border-radius: 14px;
+      background: rgba(8, 13, 24, 0.78);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    pre {
+      width: max-content;
+      margin: 0 auto;
+      color: var(--green);
+      font: clamp(5px, 1.15vw, 10px)/1.2 Consolas, "Courier New", monospace;
+      white-space: pre;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 52px);
+      letter-spacing: -0.04em;
+    }
+
+    .description {
+      margin: 14px 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .download-button {
       display: inline-block;
-      padding: 16px 24px;
+      padding: 16px 26px;
+      border: 1px solid #83b2ff;
       border-radius: 10px;
-      background: #1769e0;
+      background: var(--blue);
       color: white;
-      font-weight: bold;
+      font-size: 17px;
+      font-weight: 700;
       text-decoration: none;
+      box-shadow: 0 8px 28px rgba(75, 140, 255, 0.28);
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    .download-button:hover {
+      transform: translateY(-2px);
+      background: #347cff;
+    }
+
+    .release-note {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .other-releases {
+      display: inline-block;
+      margin-top: 32px;
+      color: #a9c9ff;
+      font-size: 14px;
+      text-underline-offset: 4px;
+    }
+
+    footer {
+      margin-top: 54px;
+      color: #70829c;
+      font-size: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .art-frame {
+        padding: 16px 8px;
+      }
+
+      .description {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
-<body>
-  <h1>proga_cmd_ui</h1>
-  <p>Для новой установки скачайте полный релиз.</p>
 
-  <a class="button"
-     href="https://github.com/Faradey1751V2/proga_cmd_ui/releases/download/proga_cmd_V-11.1/proga_cmd_V-11.1.exe">
-    Скачать полную версию
-  </a>
+<body>
+  <main>
+    <div class="terminal-label">[ PROJECT DOWNLOAD ]</div>
+
+    <div class="art-frame" aria-label="ASCII-арт проекта">
+<pre>██████╗ ██████╗  ██████╗  ██████╗  █████╗          ██████╗███╗   ███╗██████╗
+██╔══██╗██╔══██╗██╔═══██╗██╔════╝ ██╔══██╗        ██╔════╝████╗ ████║██╔══██╗
+██████╔╝██████╔╝██║   ██║██║  ███╗███████║        ██║     ██╔████╔██║██║  ██║
+██╔═══╝ ██╔══██╗██║   ██║██║   ██║██╔══██║        ██║     ██║╚██╔╝██║██║  ██║
+██║     ██║  ██║╚██████╔╝╚██████╔╝██║  ██║███████╗╚██████╗██║ ╚═╝ ██║██████╔╝
+╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚═════╝╚═╝     ╚═╝╚═════╝</pre>
+    </div>
+
+    <h1>proga_cmd_ui</h1>
+    <p class="description">
+      Полная версия проекта — по одной кнопке.
+    </p>
+
+    <a
+      class="download-button"
+      href="https://github.com/Faradey1751V2/proga_cmd_ui/releases/download/proga_cmd_V-11.1/proga_cmd_V-11.1.exe"
+    >
+      Скачать полную версию
+    </a>
+
+    <div class="release-note">Полный файл · версия V-11.1</div>
+
+    <a
+      class="other-releases"
+      href="https://github.com/Faradey1751V2/proga_cmd_ui/releases"
+    >
+      Другие версии и обновления
+    </a>
+
+    <footer>Faradey1751V2 · proga_cmd_ui</footer>
+  </main>
 </body>
 </html>
